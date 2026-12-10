@@ -23,19 +23,8 @@ package «EthLib» where
   version := v!"0.3.0"
   moreLeancArgs := #["-fPIC", "-ffunction-sections", "-fdata-sections"]
 
-require "leanprover-community" / "mathlib" @ git "v4.36.0"
-
--- Probability and oracle computations, for the security proofs.
---
--- `SOUNDNESS.md` (D2) lists the proofs that import it, directly or through another file.
---
--- `scripts/soundness_facts.py` generates that list.
---
--- The library code never imports it.
---
--- A commit of VCVio's main branch, built against the same Mathlib.
-require VCVio from git "https://github.com/Verified-zkEVM/VCVio.git" @
-  "de1c84d6a948a3f7f6b379d94dd4358904188b34"
+-- Nethermind: Mathlib and VCVio are dropped, so that a consumer on Lean 4.35 fetches neither. The
+-- modules that import them (the security proofs and some cryptography proofs) do not build here.
 
 @[default_target]
 lean_lib «EthLib» where
